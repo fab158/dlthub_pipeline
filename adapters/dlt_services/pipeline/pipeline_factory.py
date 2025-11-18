@@ -4,7 +4,7 @@ from adapters.dlt.sql_pipeline import SqlDbPipelineService
 from adapters.dlt.api_pipeline import ApiPipelineService
 from adapters.dlt.bearer_auth import BearerAuth
 
-class DltPipelineFactory:
+class PipelineFactory:
     @staticmethod
     def create_pipeline(config: SourceConfig) -> PipelineServiceInterface:
         kind = config.kind.upper()

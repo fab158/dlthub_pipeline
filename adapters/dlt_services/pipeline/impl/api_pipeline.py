@@ -6,7 +6,7 @@ from core.services.paginator import Paginator
 from adapters.dlt.auth_factory import AuthFactory
 from typing import Dict
 
-class DltApiPipelineService(PipelineServiceInterface):
+class ApiPipelineService(PipelineServiceInterface):
     def __init__(self, auth_config: Dict[str, str]):
         self.auth = AuthFactory.create_auth_strategy(auth_config)
 

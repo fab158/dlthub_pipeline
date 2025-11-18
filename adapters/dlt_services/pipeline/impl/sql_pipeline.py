@@ -3,7 +3,7 @@ from core.interfaces.pipeline_service import PipelineServiceInterface
 from core.entities.source_config import SourceConfig
 from core.interfaces.secret_manager import SecretManagerInterface
 
-class DltSqlDbPipelineService(PipelineServiceInterface):
+class SqlDbPipelineService(PipelineServiceInterface):
     def build_pipeline(self, config: SourceConfig, secret_manager: SecretManagerInterface) -> None:
         secrets = secret_manager.get_secret(config.settings["secret_name"])
         db_type = config.settings.get("db_type")
