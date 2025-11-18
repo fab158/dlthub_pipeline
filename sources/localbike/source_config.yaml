@@ -1,0 +1,18 @@
+sources:
+  name: localbike
+  kind: SQL_DB
+  settings:
+    aws_region: "eu-west-3"
+    secret_name: "localbike_postgres"
+    db_type: "postgresql"
+    destination: "duckdb"
+    dataset_name: "localbike_db"
+  entities:
+    customers:
+      primary_key: id
+      incremental_key: updated_at
+      load_mode: incremental
+    orders:
+      primary_key: id
+      incremental_key: created_at
+      load_mode: incremental

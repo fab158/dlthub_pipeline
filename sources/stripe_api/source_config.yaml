@@ -1,0 +1,25 @@
+sources:
+  name: my_api
+  kind: API_REST
+  settings:
+    secret_name: my_api_secrets
+    endpoint: https://api.example.com/v1
+    destination: bigquery
+    dataset_name: my_dataset
+    aws_region: eu-west-1
+    pagination:
+      page_param: cursor
+      page_size_param: limit
+      page_size: 50
+      data_field: items
+      next_cursor_field: next_page
+    auth:
+      type: bearer
+      token_field: api_token
+  entities:
+    users:
+      primary_key: id
+      load_mode: merge
+    orders:
+      primary_key: id
+      load_mode: append
